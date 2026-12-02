@@ -53,11 +53,17 @@ I wanted a better way to see the where the insertion occurs, so I used blastn fo
 I downloaded blast first:
   wget https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/2.16.0/ncbi-blast-2.16.0+-x64-linux.tar.gz
   tar -xzf ncbi-blast-2.16.0+-x64-linux.tar.gz
-Now you can run blastn:
+Now I can run blastn:
   ./ncbi-blast-2.16.0+/bin/blastn -query mutant.fasta -subject Reference.fasta -outfmt 0 -out blast_output.txt
   cat blast_output.txt
 This showed me that the query matched the reference in two separate chunks, one from 1-685 and the second chunk from 8095-8470. 
 The huge region that was missing in the alignment from 685-8095 was where the insertion occurred, spanning approximately 7410 bases.
 
 Step 8: Finding additional information about the gene
+Lastly, I obtained a gene id from the reference file's header: FBgn0053196. This was likely put in place by my TA when she annotated the sequence before providing it.
+Using this gene id, I was able to learn more about the dumpy gene. 
+  /project/stuckert/bioinformatics/software/edirect/esearch -db gene -query "FBgn0053196" | /project/stuckert/bioinformatics/software/edirect/efetch -format docsum
+But this gave me an output with a lot of information, so I specified exactly what information I wanted to see using grep.
+  /project/stuckert/bioinformatics/software/edirect/esearch -db gene -query "FBgn0053196" | /project/stuckert/bioinformatics/software/edirect/efetch -format docsum | grep -E "(<Chromosome>|<ScientificName>|<Description>|<Summary>|<MapLocation>)"
+
 
