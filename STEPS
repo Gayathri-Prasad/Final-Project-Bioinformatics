@@ -65,5 +65,12 @@ Using this gene id, I was able to learn more about the dumpy gene.
   /project/stuckert/bioinformatics/software/edirect/esearch -db gene -query "FBgn0053196" | /project/stuckert/bioinformatics/software/edirect/efetch -format docsum
 But this gave me an output with a lot of information, so I specified exactly what information I wanted to see using grep.
   /project/stuckert/bioinformatics/software/edirect/esearch -db gene -query "FBgn0053196" | /project/stuckert/bioinformatics/software/edirect/efetch -format docsum | grep -E "(<Chromosome>|<ScientificName>|<Description>|<Summary>|<MapLocation>)"
+The output was as follows: 
+<Description>dumpy</Description>
+<Chromosome>2L</Chromosome>
+<MapLocation>2-13 cM</MapLocation>
+<Summary>Predicted to be an extracellular matrix structural constituent. Involved in several processes, including chitin-based cuticle attachment to epithelium; chitin-based embryonic cuticle biosynthetic process; and imaginal disc-derived wing morphogenesis. Predicted to be located in extracellular matrix. Is expressed in several structures, including epithelial tube; gut section; longitudinal vein; nephrocyte; and organism subdivision. [provided by Alliance of Genome Resources, Jul 2025]</Summary>
+<ScientificName>Drosophila melanogaster</ScientificName>
+
 
 
